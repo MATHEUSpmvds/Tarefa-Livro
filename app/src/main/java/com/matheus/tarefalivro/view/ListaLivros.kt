@@ -1,7 +1,9 @@
+package com.matheus.tarefalivro
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -14,6 +16,8 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -39,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.matheus.tarefalivro.ui.theme.Purple400
 import com.matheus.tarefalivro.ui.theme.WHITE
@@ -72,7 +77,10 @@ fun ListaLivro(navController: NavController) {
             ModalDrawerSheet {
                 Text(
                     text = "Menu dos Livros",
-                    modifier = Modifier.padding(16.dp)
+                    modifier = Modifier.padding(16.dp),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 20.sp,
+                    color = Purple400
                 )
                 HorizontalDivider()
                 NavigationDrawerItem(
@@ -93,7 +101,14 @@ fun ListaLivro(navController: NavController) {
             modifier = Modifier.fillMaxSize(),
             topBar = {
                 TopAppBar(
-                    title = { Text("Lista de Livros") },
+                    title = {
+                        Text(
+                            "Lista de Livros",
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 28.sp,
+                            color = WHITE
+                        )
+                    },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = Purple400,
                         titleContentColor = WHITE
@@ -102,8 +117,9 @@ fun ListaLivro(navController: NavController) {
                         IconButton(
                             onClick = {
                                 scope.launch {
-                                    if (drawerState.isClosed) drawerState.open()
-                                    else drawerState.close()
+                                   drawerState.apply {
+                                       if(isClosed) open() else close()
+                                   }
                                 }
                             }
                         ) {
@@ -118,13 +134,22 @@ fun ListaLivro(navController: NavController) {
                 )
             },
             bottomBar = {
-                BottomAppBar {
-                    // Rodapé opcional
+                BottomAppBar(
+                    containerColor = Purple400,
+                    contentColor = WHITE
+                ) {
+                    Text(
+                        text = "© 2025 App Livros",
+                        modifier = Modifier.padding(16.dp)
+                    )
                 }
             },
             floatingActionButton = {
-                FloatingActionButton(onClick = { navController.navigate("CadastroLivro") }) {
-                    Icon(Icons.Default.Add, contentDescription = "Adicionar")
+                FloatingActionButton(
+                    onClick = { navController.navigate("CadastroLivro") },
+                    containerColor = Purple400
+                ) {
+                    Icon(Icons.Default.Add, contentDescription = "Adicionar", tint = WHITE)
                 }
             }
         ) { innerPadding ->
@@ -133,6 +158,7 @@ fun ListaLivro(navController: NavController) {
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
+                    .padding(12.dp)
             ) {
 
                 LazyColumn(modifier = Modifier.fillMaxSize()) {
@@ -141,49 +167,73 @@ fun ListaLivro(navController: NavController) {
                         val g = livro["genero"] as? String ?: "Sem gênero"
                         val a = livro["autor"] as? String ?: "Sem autor"
 
-                        Row(
+                        Card (
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(10.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween
+                                .padding(vertical = 6.dp, horizontal = 8.dp),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
                         ) {
-                            Column {
-                                Text("📌 $t", fontWeight = FontWeight.Bold)
-                            }
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Column {
+                                    Text(
+                                        "📌 $t",
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 22.sp,
+                                        color = Purple400)
+                                }
 
-                            Row {
-                                Icon(
-                                    Icons.Default.Delete,
-                                    contentDescription = "Ícone para apagar um Livro",
-                                    tint = Color.Red,
-                                    modifier = Modifier
-                                        .size(24.dp)
-                                        .clickable {
+                                Row {
+                                    IconButton(
+                                        onClick = {
                                             dataSource.deletarLivro(t)
                                             navController.navigate("ListaLivro")
                                         }
-                                )
-                                Icon(
-                                    Icons.Default.Info,
-                                    contentDescription = "Ícone para Informação de Livro",
-                                    tint = Color.Blue,
-                                    modifier = Modifier
-                                        .size(24.dp)
-                                        .clickable {
-                                            // Navega para a tela de detalhes passando os parâmetros
+                                    ) {
+                                        Icon(
+                                            Icons.Default.Delete,
+                                            contentDescription = "Apagar",
+                                            tint = Color.Red,
+                                            modifier = Modifier
+                                                .size(30.dp)
+                                        )
+                                    }
+
+                                    Spacer(modifier = Modifier.size(8.dp))
+                                    IconButton(
+                                        onClick = {
                                             navController.navigate(
                                                 "DetalhesLivro/${t}/${a}/${g}"
                                             )
                                         }
-                                )
+                                    ) {
+                                        Icon(
+                                            Icons.Default.Info,
+                                            contentDescription = "Detalhes",
+                                            tint = Color.Blue,
+                                            modifier = Modifier
+                                                .size(30.dp)
+                                        )
+                                    }
+
+                                }
                             }
                         }
-
-                        HorizontalDivider()
                     }
                 }
 
-                Text(text = mensagem, modifier = Modifier.padding(8.dp))
+                if (mensagem.isNotEmpty()) {
+                    Text(
+                        text = mensagem,
+                        color = Color.Red,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.padding(8.dp)
+                    )
+                }
             }
         }
     }

@@ -1,7 +1,11 @@
+package com.matheus.tarefalivro
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Menu
@@ -12,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.matheus.tarefalivro.ui.theme.Purple400
 import com.matheus.tarefalivro.ui.theme.WHITE
@@ -32,7 +37,13 @@ fun DetalhesLivroScreen(
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet {
-                Text(text = "Menu do App Livros", modifier = Modifier.padding(16.dp))
+                Text(
+                    "Menu do App Livros",
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 28.sp,
+                    color = WHITE,
+                    modifier = Modifier.padding(16.dp)
+                )
                 NavigationDrawerItem(
                     label = { Text("Lista de Livros") },
                     selected = false,
@@ -46,21 +57,32 @@ fun DetalhesLivroScreen(
             }
         }
     ) {
+
         Scaffold(
+            modifier = Modifier.fillMaxSize(),
             topBar = {
                 TopAppBar(
-                    title = { Text("Detalhes do Livro") },
+                    title = {
+                        Text(
+                            "Informações do livro" +
+                                    "",
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 26.sp,
+                            color = WHITE
+                        )
+                    },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = Purple400,
-                        titleContentColor = WHITE
+                        titleContentColor = WHITE,
                     ),
                     navigationIcon = {
-                        IconButton(onClick = {
-                            scope.launch {
-                                if (drawerState.isClosed) drawerState.open()
-                                else drawerState.close()
+                        IconButton(
+                            onClick = {
+                                scope.launch {
+                                    if (drawerState.isClosed) drawerState.open() else drawerState.close()
+                                }
                             }
-                        }) {
+                        ) {
                             Icon(
                                 Icons.Default.Menu,
                                 contentDescription = "Ícone do Menu",
@@ -72,25 +94,62 @@ fun DetalhesLivroScreen(
                 )
             },
             bottomBar = {
-                BottomAppBar {
-                    // Rodapé opcional
+                BottomAppBar(
+                    containerColor = Purple400,
+                    contentColor = WHITE
+                ) {
+                    Text(
+                        text = "© 2025 App Livros",
+                        modifier = Modifier.padding(16.dp)
+                    )
                 }
             },
             floatingActionButton = {
-                FloatingActionButton(onClick = { navController.navigate("CadastroLivro") }) {
-                    Icon(Icons.Default.Add, contentDescription = "Adicionar")
+                FloatingActionButton(
+                    onClick = { navController.navigate("CadastroLivro") },
+                    containerColor = Purple400
+                ) {
+                    Icon(Icons.Default.Add, contentDescription = "Adicionar", tint = WHITE)
                 }
             }
         ) { paddingValues ->
+
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
-                    .padding(16.dp)
+                    .padding(24.dp)
             ) {
-                Text(text = "📌 $titulo", fontWeight = FontWeight.Bold)
-                Text(text = "✍ Autor: $autor")
-                Text(text = "📚 Gênero: $genero")
+                // Card estilizado para o livro
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFFE0E0E0)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .wrapContentHeight()
+                        .padding(vertical = 12.dp, horizontal = 16.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+                ) {
+                    Column(modifier = Modifier.padding(24.dp)) {
+                        Text(
+                            text = "📌 $titulo",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 28.sp,
+                            color = Purple400
+                        )
+                        Spacer(modifier = Modifier.size(16.dp))
+                        Text(
+                            text = "🖋 Autor: $autor",
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                        Spacer(modifier = Modifier.size(8.dp))
+                        Text(
+                            text = "📚 Gênero: $genero",
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                }
             }
         }
     }
