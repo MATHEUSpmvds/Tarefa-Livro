@@ -39,7 +39,6 @@ import androidx.navigation.NavController
 import com.matheus.tarefalivro.datasource.Authentication
 import com.matheus.tarefalivro.ui.theme.Purple40
 import com.matheus.tarefalivro.ui.theme.WHITE
-import com.matheus.tarefalivro.ui.theme.Purple40
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -53,7 +52,7 @@ fun Login(navController: NavController){
 
     var Auth = Authentication()
     if (Auth.verificaLogado()){
-        navController.navigate("ListaTarefa")
+        navController.navigate("ListaLivro")
     }
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
@@ -132,7 +131,7 @@ fun Login(navController: NavController){
                         if(email.isNotBlank() and senha.isNotBlank()) {
                             Auth.login(email, senha){ resultado ->
                                 if (resultado == "ok") {
-                                    navController.navigate("ListaTarefa")
+                                    navController.navigate("ListaLivro")
                                 } else {
                                     mensagem = resultado
                                 }
@@ -146,9 +145,6 @@ fun Login(navController: NavController){
                 }
                 Spacer(modifier = Modifier.size(10.dp))
                 Text("Cadastre-se aqui!",
-                    modifier = Modifier.clickable {
-                        navController.navigate("Cadastro")
-                    },
                     color = Color.DarkGray
                 )
             }

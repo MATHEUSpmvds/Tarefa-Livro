@@ -15,6 +15,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 
 import com.matheus.tarefalivro.ui.theme.TarefaLivroTheme
+import com.matheus.tarefalivro.view.Cadastro
+import com.matheus.tarefalivro.view.Login
 
 class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3Api::class)
@@ -25,7 +27,15 @@ class MainActivity : ComponentActivity() {
             TarefaLivroTheme {
                 val navController = rememberNavController()
 
-                NavHost(navController, startDestination = "CadastroLivro") {
+                NavHost(navController, startDestination = "Login") {
+                    composable(route = "Login") {
+                        Login(navController)
+                    }
+
+
+                    composable(route = "Cadastro") {
+                        Cadastro(navController)
+                    }
 
                     // Tela de cadastro de livros
                     composable(route = "CadastroLivro") {

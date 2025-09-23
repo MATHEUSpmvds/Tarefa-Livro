@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Menu
@@ -45,6 +46,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.matheus.tarefalivro.datasource.Authentication
 import com.matheus.tarefalivro.ui.theme.Purple400
 import com.matheus.tarefalivro.ui.theme.WHITE
 import com.matheus.tarefalivro.datasource.DataSource
@@ -57,6 +59,8 @@ fun ListaLivro(navController: NavController) {
     val dataSource = DataSource()
     var listaLivros by remember { mutableStateOf(listOf<Map<String, Any>>()) }
     var mensagem by remember { mutableStateOf("") }
+
+    val Auth = Authentication()
 
     val scope = rememberCoroutineScope()
 
@@ -71,27 +75,70 @@ fun ListaLivro(navController: NavController) {
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
 
     // Menu de navegação
+
     ModalNavigationDrawer(
         drawerState = drawerState,
         drawerContent = {
-            ModalDrawerSheet {
+            ModalDrawerSheet(
+                drawerContainerColor = Color(0xFFF5F5F5) // fundo claro do menu
+            ) {
+                // Título do menu
                 Text(
-                    text = "Menu dos Livros",
+                    text = "📚 Menu do App Livros",
                     modifier = Modifier.padding(16.dp),
                     fontWeight = FontWeight.Bold,
                     fontSize = 20.sp,
                     color = Purple400
                 )
+
                 HorizontalDivider()
+
+                // Email do usuário
                 NavigationDrawerItem(
-                    label = { Text(text = "Lista de Livros") },
+                    label = {
+                        Text(
+                            text = Auth.user?.email.toString(),
+                            fontWeight = FontWeight.Medium,
+                            color = Color.DarkGray
+                        )
+                    },
                     selected = false,
-                    onClick = { navController.navigate("ListaLivro") }
+                    onClick = { },
+                    modifier = Modifier.padding(vertical = 4.dp)
                 )
+
+                // Lista de livros
                 NavigationDrawerItem(
-                    label = { Text(text = "Cadastro de Livros") },
+                    label = {
+                        Text("📖 Lista de Livros", fontSize = 16.sp)
+                    },
                     selected = false,
-                    onClick = { navController.navigate("CadastroLivro") }
+                    onClick = { navController.navigate("ListaLivro") },
+                    modifier = Modifier.padding(vertical = 4.dp)
+                )
+
+                // Cadastro de livros
+                NavigationDrawerItem(
+                    label = {
+                        Text("➕ Cadastro de Livros", fontSize = 16.sp)
+                    },
+                    selected = false,
+                    onClick = { navController.navigate("CadastroLivro") },
+                    modifier = Modifier.padding(vertical = 4.dp)
+                )
+
+                // Logout
+                NavigationDrawerItem(
+                    label = {
+                        Text("🚪 Logout", fontSize = 16.sp, color = Color.Red)
+                    },
+                    selected = false,
+                    icon = { Icon(Icons.Default.Close, contentDescription = "Sair", tint = Color.Red) },
+                    onClick = {
+                        Auth.logout()
+                        navController.navigate("Login")
+                    },
+                    modifier = Modifier.padding(vertical = 4.dp)
                 )
             }
         }
